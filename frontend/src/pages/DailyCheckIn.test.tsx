@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import DailyCheckIn from "./DailyCheckIn";
 import { api } from "../lib/api";
+import { displayActivityName } from "../lib/activityNames";
 import type { Activity, CheckIn, CheckInResult } from "../types";
 
 vi.mock("../lib/api", () => ({ api: vi.fn() }));
@@ -17,9 +18,9 @@ const activityNames = [
   "Form Filling",
   "Workout",
   "Skincare",
-  "Master Homework",
-  "Gemini Homework",
-  "ChatGPT Homework",
+  "Codeforces",
+  "Projects",
+  "Master work",
 ];
 
 const activities: Activity[] = activityNames.map((name, index) => ({
@@ -68,7 +69,7 @@ describe("DailyCheckIn", () => {
     render(<MemoryRouter><DailyCheckIn /></MemoryRouter>);
 
     for (const name of activityNames) {
-      expect(await screen.findByRole("heading", { name })).toBeInTheDocument();
+      expect(await screen.findByRole("heading", { name: displayActivityName(name) })).toBeInTheDocument();
     }
     expect(document.querySelector(".progress-top")?.textContent).toContain("0 of 11 completed");
     expect(screen.getByText("11 still to answer")).toBeInTheDocument();
@@ -84,7 +85,7 @@ describe("DailyCheckIn", () => {
     fireEvent.click(screen.getByRole("button", { name: "GitHub Push: No, not today" }));
     fireEvent.click(screen.getByRole("button", { name: "Contribution: Not tracked / Skip" }));
     for (const activity of activities.slice(3)) {
-      fireEvent.click(screen.getByRole("button", { name: `${activity.name}: Yes, completed` }));
+      fireEvent.click(screen.getByRole("button", { name: `${displayActivityName(activity.name)}: Yes, completed` }));
     }
 
     const saveButton = screen.getByRole("button", { name: "Save Today’s Progress" });

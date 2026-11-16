@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Check, ChevronDown, CircleHelp, Flower2, Leaf, PencilLine, Sparkles } from "lucide-react";
 import { api, apiPathDate } from "../lib/api";
 import { formatReadableDate } from "../lib/dates";
+import { displayActivityName } from "../lib/activityNames";
 import type { Activity, AnswerValue, CheckIn, CheckInResult, Category, DailySummary } from "../types";
 
 const categories: { key: Category; title: string; caption: string }[] = [
@@ -171,7 +172,7 @@ export default function DailyCheckIn() {
                     <article className={`activity-item ${answers[activity.id] ? `answer-${answers[activity.id].toLowerCase()}` : ""}`} key={activity.id}>
                       <div className="activity-number">{String(index + 1).padStart(2, "0")}</div>
                       <div className="activity-main">
-                        <div className="activity-heading"><h3>{activity.name}</h3>{answers[activity.id] === "YES" && <span className="done-tag"><Check size={12} /> Done</span>}</div>
+                        <div className="activity-heading"><h3>{displayActivityName(activity.name)}</h3>{answers[activity.id] === "YES" && <span className="done-tag"><Check size={12} /> Done</span>}</div>
                         <p>{activity.description}</p>
                         <button
                           className="note-toggle"
@@ -183,7 +184,7 @@ export default function DailyCheckIn() {
                         </button>
                         {expandedNotes[activity.id] && (
                           <label className="note-field">
-                            <span className="sr-only">Optional note for {activity.name}</span>
+                            <span className="sr-only">Optional note for {displayActivityName(activity.name)}</span>
                             <textarea
                               rows={2}
                               maxLength={500}
@@ -194,14 +195,14 @@ export default function DailyCheckIn() {
                           </label>
                         )}
                       </div>
-                      <div className="answer-group" role="group" aria-label={`Answer for ${activity.name}`}>
+                      <div className="answer-group" role="group" aria-label={`Answer for ${displayActivityName(activity.name)}`}>
                         {statusOptions.map((option) => (
                           <button
                             type="button"
                             key={option.value}
                             className={`answer-option ${answers[activity.id] === option.value ? `selected selected-${option.value.toLowerCase()}` : ""}`}
                             aria-pressed={answers[activity.id] === option.value}
-                            aria-label={`${activity.name}: ${option.label}`}
+                            aria-label={`${displayActivityName(activity.name)}: ${option.label}`}
                             onClick={() => choose(activity.id, option.value)}
                           >
                             <span className="answer-indicator">{answers[activity.id] === option.value ? <Check size={12} /> : null}</span>
@@ -234,8 +235,8 @@ export default function DailyCheckIn() {
               </div>
               {savedCheckIn.summary.completion_rate === null && <p className="muted result-message">No activities tracked today.</p>}
               <div className="result-columns">
-                <div><h3><Check size={15} /> Completed</h3><p>{savedCheckIn.responses.filter((item) => item.status === "YES").map((item) => item.activity_name).join(", ") || "Nothing checked off this time, and that’s okay."}</p></div>
-                <div><h3><Leaf size={15} /> To return to</h3><p>{savedCheckIn.responses.filter((item) => item.status === "NO").map((item) => item.activity_name).join(", ") || "You made room for everything you tracked."}</p></div>
+                <div><h3><Check size={15} /> Completed</h3><p>{savedCheckIn.responses.filter((item) => item.status === "YES").map((item) => displayActivityName(item.activity_name)).join(", ") || "Nothing checked off this time, and that’s okay."}</p></div>
+                <div><h3><Leaf size={15} /> To return to</h3><p>{savedCheckIn.responses.filter((item) => item.status === "NO").map((item) => displayActivityName(item.activity_name)).join(", ") || "You made room for everything you tracked."}</p></div>
               </div>
             </section>
           )}

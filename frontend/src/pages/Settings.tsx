@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Archive, Plus, Save } from "lucide-react";
 import { api } from "../lib/api";
+import { displayActivityName } from "../lib/activityNames";
 import type { Activity, Category } from "../types";
 
 const categoryOptions: { value: Category; label: string }[] = [
@@ -63,7 +64,8 @@ export default function Settings() {
         body: JSON.stringify({ is_active: !activity.is_active }),
       });
       setActivities((current) => current.map((item) => item.id === activity.id ? { ...item, is_active: !activity.is_active } : item));
-      setMessage(activity.is_active ? `${activity.name} was archived. Its saved history is preserved.` : `${activity.name} is active again.`);
+      const displayName = displayActivityName(activity.name);
+      setMessage(activity.is_active ? `${displayName} was archived. Its saved history is preserved.` : `${displayName} is active again.`);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Activity could not be updated.");
     }
@@ -95,7 +97,7 @@ export default function Settings() {
         {loading ? <div className="loading-card"><span className="spinner" /> Loading activities…</div> : (
           <div className="manage-list">{activities.map((activity) => (
             <div className={`manage-row ${activity.is_active ? "" : "inactive"}`} key={activity.id}>
-              <div><strong>{activity.name}</strong><span>{categoryOptions.find((option) => option.value === activity.category)?.label} · order {activity.sort_order}</span></div>
+              <div><strong>{displayActivityName(activity.name)}</strong><span>{categoryOptions.find((option) => option.value === activity.category)?.label} · order {activity.sort_order}</span></div>
               <button className="button button-soft" onClick={() => void toggleActivity(activity)}>{activity.is_active ? <><Archive size={15} /> Archive</> : <><Save size={15} /> Restore</>}</button>
             </div>
           ))}</div>

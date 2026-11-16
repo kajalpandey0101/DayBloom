@@ -12,9 +12,9 @@ ACTIVITIES = [
     ("Form Filling", "form-filling", "Did I fill out at least one relevant application, internship, or opportunity form today?", "career", 60),
     ("Workout", "workout", "Did I complete my workout today?", "health", 70),
     ("Skincare", "skincare", "Did I complete my skincare routine today?", "health", 80),
-    ("Grok Homework", "grok-homework", "Did I complete my Grok homework today?", "ai", 90),
-    ("Gemini Homework", "gemini-homework", "Did I complete my Gemini homework today?", "ai", 100),
-    ("ChatGPT Homework", "chatgpt-homework", "Did I complete my ChatGPT homework today?", "ai", 110),
+    ("Codeforces", "Codeforces", "Did I complete my Codeforces problems today?", "ai", 90),
+    ("Projects", "Projects", "Did I do development today?", "ai", 100),
+    ("Master work", "Master-work", "Did I complete my Master work today?", "ai", 110),
 ]
 
 

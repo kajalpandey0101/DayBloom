@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Check, Flame, Leaf, Sparkles, Trop
 import Heatmap from "../components/Heatmap";
 import { api, apiPathDate } from "../lib/api";
 import { formatReadableDate, shiftDate } from "../lib/dates";
+import { displayActivityName } from "../lib/activityNames";
 import type {
   Activity,
   ActivityCalendarDay,
@@ -181,7 +182,7 @@ export default function MyStreaks() {
           {mostConsistent.length > 0 && (
             <section className="consistent-strip">
               <span className="consistent-label">Growing steadily</span>
-              {mostConsistent.map((item) => <span className="consistent-pill" key={item.slug}>{item.name}<strong>{item.current_streak}d</strong></span>)}
+              {mostConsistent.map((item) => <span className="consistent-pill" key={item.slug}>{displayActivityName(item.name)}<strong>{item.current_streak}d</strong></span>)}
             </section>
           )}
 
@@ -207,7 +208,7 @@ export default function MyStreaks() {
                     <div className="detail-summary"><span>{selectedOverall.checkin.summary.completed} completed</span><span>{selectedOverall.checkin.summary.not_completed} not completed</span><span>{selectedOverall.checkin.summary.skipped} skipped</span><span>{percentage(selectedOverall.checkin.summary.completion_rate)} completion</span></div>
                     <div className="response-detail-list">
                       {selectedOverall.checkin.responses.map((response) => (
-                        <div className="response-detail" key={response.activity_id}><span>{response.activity_name}</span><strong className={`status-text status-${response.status.toLowerCase()}`}>{response.status === "YES" ? "Completed" : response.status === "NO" ? "Not completed" : "Skipped"}</strong>{response.note && <small>{response.note}</small>}</div>
+                        <div className="response-detail" key={response.activity_id}><span>{displayActivityName(response.activity_name)}</span><strong className={`status-text status-${response.status.toLowerCase()}`}>{response.status === "YES" ? "Completed" : response.status === "NO" ? "Not completed" : "Skipped"}</strong>{response.note && <small>{response.note}</small>}</div>
                       ))}
                     </div>
                     <Link className="button button-soft edit-link" to={`/daily-checkin?date=${encodeURIComponent(selectedOverall.date)}`}>Edit this check-in</Link>
@@ -217,7 +218,7 @@ export default function MyStreaks() {
             )}
             {selectedActivity && (
               <div className="selected-detail">
-                <div className="detail-heading"><div><p className="eyebrow">{selectedActivity.name.toUpperCase()}</p><h3>{formatReadableDate(selectedActivity.date)}</h3></div><button className="text-button" onClick={() => setSelectedActivity(null)}>Close</button></div>
+                <div className="detail-heading"><div><p className="eyebrow">{displayActivityName(selectedActivity.name).toUpperCase()}</p><h3>{formatReadableDate(selectedActivity.date)}</h3></div><button className="text-button" onClick={() => setSelectedActivity(null)}>Close</button></div>
                 {!selectedActivity.hasCheckIn ? <p className="muted">No check-in recorded for this date.</p> : selectedActivity.status ? <div><strong className={`status-text status-${selectedActivity.status.toLowerCase()}`}>{selectedActivity.status === "YES" ? "Completed" : selectedActivity.status === "NO" ? "Not completed" : "Skipped"}</strong>{selectedActivity.note && <p className="activity-note-detail">{selectedActivity.note}</p>}<p className="muted detail-hint">Open the day details to see your other answers.</p></div> : <p className="muted">No answer was recorded for this activity on that date.</p>}
               </div>
             )}
@@ -280,7 +281,7 @@ function ActivityCard({ activity, stats, days, rangeStart, onSelect }: ActivityC
   return (
     <details className="activity-analytics-card">
       <summary>
-        <div className="activity-card-title"><span className="activity-dot" /><div><h3>{activity.name}</h3><small>{categoryLabels[activity.category]}</small></div></div>
+        <div className="activity-card-title"><span className="activity-dot" /><div><h3>{displayActivityName(activity.name)}</h3><small>{categoryLabels[activity.category]}</small></div></div>
         <div className="activity-card-stats"><span><strong>{stats.current_streak}</strong> current</span><span><strong>{stats.longest_streak}</strong> best</span><span><strong>{stats.total_completed_days}</strong> done</span></div>
         <span className="expand-label">View calendar</span>
       </summary>

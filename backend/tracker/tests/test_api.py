@@ -48,9 +48,9 @@ def test_seed_contains_exactly_the_eleven_default_activities(client):
         "form-filling",
         "workout",
         "skincare",
-        "grok-homework",
-        "gemini-homework",
-        "chatgpt-homework",
+        "Codeforces",
+        "Projects",
+        "Master work",
     ]
 
 
